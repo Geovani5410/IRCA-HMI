@@ -1,0 +1,62 @@
+:root{--bg:#0a1017;--p:#111b26;--l:#203549;--c:#19c6d1;--t:#d7e4ee;--m:#7e97ab;--ok:#2fd27a;--w:#f5b83d;--e:#ff4d4d}
+*{box-sizing:border-box}
+body{margin:0;height:100vh;background:var(--bg);color:var(--t);font:14px/1.3 system-ui,sans-serif;display:grid;grid-template-rows:auto auto 1fr auto;gap:8px;padding:8px}
+.card{background:var(--p);border:1px solid var(--l);border-radius:8px;padding:10px}
+h1{margin:0;font-size:20px;letter-spacing:.5px;flex:1}
+h3{margin:0 0 8px;font-size:12px;color:var(--m);letter-spacing:1px;text-transform:uppercase}
+header{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.chip{padding:3px 10px;border-radius:99px;border:1px solid var(--l);font-size:12px;color:var(--m);white-space:nowrap}
+.chip.ok{color:var(--ok);border-color:var(--ok)}.chip.w{color:var(--w);border-color:var(--w)}.chip.bad{color:var(--e);border-color:var(--e)}
+#tabs{display:flex;gap:6px}
+#tabs div{flex:1;text-align:center;padding:6px 2px;border:1px solid var(--l);border-radius:6px;font-size:12px;color:var(--m);background:var(--p)}
+#tabs div.on{border-color:var(--c);color:var(--c);box-shadow:0 0 8px #19c6d155}
+#tabs div.hecha{color:var(--ok)}
+main{display:grid;grid-template-columns:230px 1fr 270px;gap:8px;min-height:0}
+.col{display:flex;flex-direction:column;gap:8px;min-height:0}
+.sl{margin-bottom:12px}.sl label{display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px}
+input[type=range]{width:100%;accent-color:var(--c)}
+select,.mini{width:100%;padding:6px;margin-bottom:8px;background:#0a1017;color:var(--t);border:1px solid var(--l);border-radius:6px}
+#vista{position:relative;overflow:hidden;padding:0;background:radial-gradient(ellipse at 50% 40%,#16283a,#0a1017 75%)}
+#vista canvas{position:absolute;inset:0}
+#msg{position:absolute;left:0;right:0;bottom:10px;text-align:center;color:var(--m);font-size:13px;pointer-events:none;display:none}
+#tag{position:absolute;left:10px;top:8px;font-size:12px;color:var(--m)}
+#camBox{aspect-ratio:4/3;background:#000;border-radius:6px;overflow:hidden;display:flex;align-items:center;justify-content:center;color:var(--m);font-size:12px}
+#camBox img{width:100%;height:100%;object-fit:cover}
+.kv{display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px solid var(--l)}
+.kv b{color:var(--c)}
+#log{flex:1;overflow:auto;font:12px ui-monospace,monospace;color:var(--m)}
+#log p{margin:0 0 3px}#log .e{color:var(--e)}#log .w{color:var(--w)}
+footer{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
+#bar{height:16px;background:#0a1017;border:1px solid var(--l);border-radius:8px;overflow:hidden}
+#bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#0e8d96,var(--c))}
+#pct{font-size:12px;color:var(--m);margin-bottom:4px}
+.btns{display:flex;gap:8px}
+.btns button{padding:10px 16px;border-radius:6px;border:1px solid var(--l);background:var(--p);color:var(--t);font-weight:700;font-size:13px}
+#bI{border-color:var(--ok);color:var(--ok)}#bP{border-color:var(--w);color:var(--w)}#bE{background:var(--e);color:#fff;border-color:var(--e)}
+
+/* ---- Documentos y videos ---- */
+.hb{padding:5px 12px;border-radius:6px;border:1px solid var(--l);background:var(--p);color:var(--t);font-size:12px;cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-block}
+.hb:hover{border-color:var(--c);color:var(--c)}
+#modal{position:fixed;inset:0;background:#000c;display:none;align-items:center;justify-content:center;z-index:10;padding:12px}
+#modal.on{display:flex}
+#mbox{width:100%;max-width:1100px;height:92vh;display:flex;flex-direction:column;gap:8px}
+#mhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#mhead h2{margin:0;flex:1;font-size:16px}
+#mbody{flex:1;min-height:0;overflow:auto}
+#mbody iframe{width:100%;height:100%;border:0;background:#fff;border-radius:6px}
+.vg{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.vg video{width:100%;border-radius:6px;background:#000;margin:4px 0}
+
+/* ---- Móvil ---- */
+@media (max-width:800px){
+  body{height:auto;min-height:100vh;display:flex;flex-direction:column}
+  main{grid-template-columns:1fr}
+  #vista{height:55vh;min-height:320px;order:-1}
+  .col{min-height:auto}
+  #log{max-height:150px}
+  footer{grid-template-columns:1fr}
+  .btns{flex-wrap:wrap}.btns button{flex:1}
+  #tabs{overflow-x:auto}
+  #tabs div{flex:0 0 auto;padding:6px 10px}
+  #mbox{height:96vh}
+}
